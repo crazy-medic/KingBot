@@ -1,0 +1,34 @@
+{
+  "monitors": {
+    "KingBot": {
+      "category": "app-logs",
+      "currentStatus": "UP",
+      "lastPing": "87 ms",
+      "lastError": null,
+      "lastChanged": 1797699268134,
+      "events": [
+        {
+          "status": "UP",
+          "timestamp": 1797699268134
+        }
+      ]
+    },
+    "qBittorrent": {
+      "category": "app-logs",
+      "currentStatus": "UP",
+      "lastPing": "393 ms",
+      "lastError": null,
+      "lastChanged": 1797699641992,
+      "events": [
+        {
+          "status": "DOWN",
+          "timestamp": 1797699581511
+        },
+        {
+          "status": "UP",
+          "timestamp": 1797699641992
+        }
+      ]
+    }
+  }
+}
