@@ -1,10 +1,11 @@
 // commands/help.js
 const { EmbedBuilder } = require("discord.js");
+const { saveHelpMessageRef } = require("../stream_local_songs");
 
 module.exports = {
   name: "help",
   description: "Shows all available commands and their usage.",
-  execute(message, args) {
+  async execute(message, args) {
     const helpEmbed = new EmbedBuilder()
       .setTitle("Help")
       .setColor("#edcf0e")
@@ -89,6 +90,11 @@ module.exports = {
       )
       .setTimestamp();
 
-    return message.reply({ embeds: [helpEmbed] }, 25000);
+    // Delete user's "kb*help" trigger message after 3s so the Help card sits cleanly at the top
+    setTimeout(() => message.delete().catch(() => {}), 3000);
+
+    const sent = await message.channel.send({ embeds: [helpEmbed] });
+    saveHelpMessageRef(message.guild.id, sent.channel.id, sent.id);
+    return sent;
   },
 };

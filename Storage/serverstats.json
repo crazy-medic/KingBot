@@ -15,10 +15,10 @@
     },
     "qBittorrent": {
       "category": "app-logs",
-      "currentStatus": "UP",
+      "currentStatus": "DOWN",
       "lastPing": "393 ms",
-      "lastError": null,
-      "lastChanged": 1797699641992,
+      "lastError": "timeout of 48000ms exceeded",
+      "lastChanged": 1797739169605,
       "events": [
         {
           "status": "DOWN",
@@ -27,6 +27,66 @@
         {
           "status": "UP",
           "timestamp": 1797699641992
+        },
+        {
+          "status": "DOWN",
+          "timestamp": 1797739169605
+        }
+      ]
+    },
+    "Homeserver": {
+      "category": "server-checks",
+      "currentStatus": "UP",
+      "lastPing": "75.3 ms",
+      "lastError": null,
+      "lastChanged": 1797740141228,
+      "events": [
+        {
+          "status": "DOWN",
+          "timestamp": 1797739129393
+        },
+        {
+          "status": "UP",
+          "timestamp": 1797740141228
+        }
+      ]
+    },
+    "Prowlarr": {
+      "category": "app-logs",
+      "currentStatus": "DOWN",
+      "lastPing": null,
+      "lastError": "connect ECONNREFUSED 100.75.188.103:9696",
+      "lastChanged": 1797742602002,
+      "events": [
+        {
+          "status": "DOWN",
+          "timestamp": 1797742602002
+        }
+      ]
+    },
+    "Radarr": {
+      "category": "app-logs",
+      "currentStatus": "DOWN",
+      "lastPing": null,
+      "lastError": "connect ECONNREFUSED 100.75.188.103:7878",
+      "lastChanged": 1797742603480,
+      "events": [
+        {
+          "status": "DOWN",
+          "timestamp": 1797742603480
+        }
+      ]
+    },
+    "Sonarr": {
+      "category": "app-logs",
+      "currentStatus": "DOWN",
+      "lastPing": null,
+      "lastError": "connect ECONNREFUSED 100.75.188.103:8989",
+      "lastChanged": 1797742604980,
+      "events": [
+        {
+          "status": "DOWN",
+          "timestamp": 1797742604980
         }
       ]
     }

@@ -211,7 +211,7 @@ module.exports = {
       const { upCount, downCount, onlineHours } = calculate24hMetrics(mon, now);
       const icon = mon.currentStatus === "UP" ? "🟢" : "🔴";
       const errText = mon.currentStatus === "DOWN" && mon.lastError ? ` • \`${mon.lastError}\`` : "";
-      const line = `${icon} **${name}** — \`${onlineHours.toFixed(1)}/24h\` • ⬆️ ${upCount} | ⬇️ ${downCount}${pingText}${errText}`;
+      const line = `${icon} **${name}** — \`${onlineHours.toFixed(1)}/24h\` • ⬆️ ${upCount} | ⬇️ ${downCount}${errText}`;
       if (mon.category === "app-logs") {
         appLines.push(line);
       } else {

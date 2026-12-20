@@ -61,10 +61,25 @@ function saveRadioMessageRef(guildId, channelId, messageId) {
     if (fs.existsSync(RADIO_MSG_FILE)) {
       data = JSON.parse(fs.readFileSync(RADIO_MSG_FILE, "utf8") || "{}");
     }
-    data[guildId] = { channelId, messageId };
+    data[guildId] = { ...(data[guildId] || {}), channelId, messageId };
     fs.writeFileSync(RADIO_MSG_FILE, JSON.stringify(data, null, 2));
   } catch (err) {
     console.error("[RADIO] Failed to save radio message ref:", err.message);
+  }
+}
+
+function saveHelpMessageRef(guildId, channelId, messageId) {
+  try {
+    let data = {};
+    if (fs.existsSync(RADIO_MSG_FILE)) {
+      data = JSON.parse(fs.readFileSync(RADIO_MSG_FILE, "utf8") || "{}");
+    }
+    if (!data[guildId]) data[guildId] = {};
+    data[guildId].helpChannelId = channelId;
+    data[guildId].helpMessageId = messageId;
+    fs.writeFileSync(RADIO_MSG_FILE, JSON.stringify(data, null, 2));
+  } catch (err) {
+    console.error("[RADIO] Failed to save help message ref:", err.message);
   }
 }
 
@@ -347,9 +362,9 @@ async function buildNowPlayingPayload(item, volume = 0.5, startedAt = null, incl
   let runtimeValue = totalStr;
   if (startedAt && meta.durationSec > 0) {
     const elapsedSec = Math.min(meta.durationSec, Math.max(0, Math.floor((Date.now() - startedAt) / 1000)));
-    const filledBlocks = Math.min(10, Math.max(0, Math.round((elapsedSec / meta.durationSec) * 10)));
-    const bar = "▰".repeat(filledBlocks) + "▱".repeat(10 - filledBlocks);
-    runtimeValue = `${formatDuration(elapsedSec)} / ${totalStr}\n${bar}`;
+    const filledBlocks = Math.min(15, Math.max(0, Math.round((elapsedSec / meta.durationSec) * 15)));
+    const bar = "▰".repeat(filledBlocks) + "▱".repeat(15 - filledBlocks);
+    runtimeValue = `${bar} / **${totalStr}**`;
   }
 
   const volPercent = Math.round(volume * 100);
@@ -429,9 +444,16 @@ async function playNext(guildId) {
   if (state.textChannel) {
     try {
       const payload = await buildNowPlayingPayload(nextItem, state.volume ?? 0.5, state.trackStartedAt, true);
-      if (state.nowPlayingMsg) {
+      const isLastMessage =
+        state.nowPlayingMsg &&
+        state.textChannel.lastMessageId === state.nowPlayingMsg.id;
+
+      if (state.nowPlayingMsg && isLastMessage) {
         await state.nowPlayingMsg.edit(payload);
       } else {
+        if (state.nowPlayingMsg) {
+          await state.nowPlayingMsg.delete().catch(() => {});
+        }
         state.nowPlayingMsg = await state.textChannel.send(payload);
       }
     } catch (err) {
@@ -447,17 +469,16 @@ async function playNext(guildId) {
       saveRadioMessageRef(guildId, state.nowPlayingMsg.channel.id, state.nowPlayingMsg.id);
     }
 
-    // 10-second progress bar update (keeps Discord's 5s rate-limit bucket completely clear for instant Skip/Vol clicks)
     state.progressTimer = setInterval(async () => {
-      const s = radioState.get(guildId);
-      if (!s || s.stopped || !s.nowPlayingMsg || s.currentTrack?.id !== nextItem.id) {
-        clearInterval(state.progressTimer);
-        return;
-      }
-      const tickPayload = await buildNowPlayingPayload(nextItem, s.volume ?? 0.5, s.trackStartedAt, false);
-      if (s.stopped || s.currentTrack?.id !== nextItem.id) return;
-      await s.nowPlayingMsg.edit({ embeds: tickPayload.embeds, components: tickPayload.components }).catch(() => {});
-    }, 10000);
+        const s = radioState.get(guildId);
+        if (!s || s.stopped || !s.nowPlayingMsg || s.currentTrack?.id !== nextItem.id) {
+          clearInterval(state.progressTimer);
+          return;
+        }
+        const tickPayload = await buildNowPlayingPayload(nextItem, s.volume ?? 0.5, s.trackStartedAt, false);
+        if (s.stopped || s.currentTrack?.id !== nextItem.id) return;
+        await s.nowPlayingMsg.edit({ embeds: tickPayload.embeds, components: tickPayload.components }).catch(() => {});
+      }, 2000);
   }
 }
 
@@ -597,6 +618,7 @@ module.exports = {
   requestSongInRadio,
   getAudioFilesRecursively,
   resetRadioButtonsOnBoot,
+  saveHelpMessageRef,
   MUSIC_PATH,
   radioState,
   buildNowPlayingPayload,
