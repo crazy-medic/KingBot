@@ -602,7 +602,15 @@ async function stopShuffleRadio(guildId) {
     state.connection.destroy();
 
     if (state.nowPlayingMsg) {
-      await state.nowPlayingMsg.edit({ components: buildRadioButtons(false) }).catch(() => {});
+      if (state.currentTrack) {
+        const stoppedPayload = await buildNowPlayingPayload(state.currentTrack, state.volume ?? 0.5, null, false);
+        await state.nowPlayingMsg.edit({
+          embeds: stoppedPayload.embeds,
+          components: buildRadioButtons(false),
+        }).catch(() => {});
+      } else {
+        await state.nowPlayingMsg.edit({ components: buildRadioButtons(false) }).catch(() => {});
+      }
     }
 
     radioState.delete(guildId);

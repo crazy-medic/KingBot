@@ -208,5 +208,26 @@
     "album": "Millennium",
     "durationSec": 207.934693877551,
     "externalArtworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/5f/6b/e9/5f6be919-1b9e-30ef-45b7-cc27fc428fd5/012414167224.jpg/600x600bb.jpg"
+  },
+  "/mnt/Storage/Music/09 Blackout.mp3": {
+    "title": "Blackout",
+    "artist": "Linkin Park",
+    "album": "A Thousand Suns",
+    "durationSec": 279.53632653061226,
+    "externalArtworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/96/a0/99/96a09900-97a6-5c31-cdf5-2b08d2baecac/093624948933.jpg/600x600bb.jpg"
+  },
+  "/mnt/Storage/Music/02 With You.mp3": {
+    "title": "With You",
+    "artist": "Chris Brown",
+    "album": "Exclusive",
+    "durationSec": 254.32816326530613,
+    "externalArtworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/2f/ec/dd/2fecdd59-1ca1-47c1-a945-2969eb0d347b/888880280336.jpg/600x600bb.jpg"
+  },
+  "/mnt/Storage/Music/Feelings On Fire.mp3": {
+    "title": "Feelings On Fire",
+    "artist": "Akcent Ft. Ruxandra Bar",
+    "album": "Feelings On Fire (feat. Ruxandra Bar) - Single",
+    "durationSec": 217.41714285714286,
+    "externalArtworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f6/b3/a8/f6b3a873-3996-14e8-fbb4-e480beb51b23/cover.jpg/600x600bb.jpg"
   }
 }
